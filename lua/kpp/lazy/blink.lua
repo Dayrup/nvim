@@ -1,9 +1,11 @@
 return {
   "saghen/blink.cmp",
-  version = "*",
-  -- Tells lazy to ensure minuet is ready before blink attaches to it
-  dependencies = { "milanglacier/minuet-ai.nvim" },
+  build = "cargo build --release",
+  version = "1.*",
   opts = {
+    fuzzy = {
+      implementation = "prefer_rust",
+    },
     keymap = {
       preset = "none",
       ["<Tab>"] = { "accept", "fallback" },
@@ -11,22 +13,18 @@ return {
     },
     completion = {
       ghost_text = {
-        enabled = true,
+        enabled = false,
       },
       menu = {
-        auto_show = false, -- Keeps popups hidden so you only see gray text
+        auto_show = true,
+      },
+      trigger = {
+        prefetch_on_insert = false,
       },
     },
     sources = {
-      default = { "lsp", "path", "snippets", "buffer", "minuet" },
-      providers = {
-        minuet = {
-          name = "minuet",
-          module = "minuet.blink",
-          score_offset = 100,
-          async = true,
-        },
-      },
+      default = { "lsp", "path", "snippets", "buffer" },
     },
   },
 }
+

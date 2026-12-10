@@ -13,5 +13,7 @@ vim.opt.rtp:prepend(lazypath)
 
 require("lazy").setup({
     spec = "kpp.lazy",
-    change_detection = { notify = false }
+    change_detection = { notify = false },
+    rocks = { enabled = false },
 })
+
